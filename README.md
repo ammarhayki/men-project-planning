@@ -45,26 +45,25 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1:
-- Idea 2:
-- Idea 3:
+- Idea 1:Community Events Platform: Events and registrations
+- Idea 2:Book Club Platform: Books and discussions
+- Idea 3:Restaurant Discovery: Restaurants and reviews
 
 ## 2. Choose a Project
 
 **What is your application about?**
-
-
+Event organizers, volunteers, and community members intrested in participating in local events.  
 **Who would use your application?**
-
+event organizers, people looking to volunteer and contribute in the community. 
 
 **What problem does your application solve, or what does it help users accomplish?**
-
+The platform provides a central place where organizers can share community events and users can discover volunteering opportunities, register to participate, and communicate with organizers.
 
 **What are three things users should be able to do in your application?**
 
--
--
--
+- Create, edit and manage community events. 
+- Browse upcoming events and apply to volunteer. 
+- Ask questions and communicate with event organizers through comments. 
 
 ## 3. Brainstorm Your Data
 
@@ -72,12 +71,14 @@ Think about what your application needs to remember, even after a user closes th
 
 For example, a maintenance request application might need to remember:
 
-- The title of the request
-- A description of the problem
+- The name of the event
+- A description of the event
 - The location
-- When the request was submitted
-- Whether the problem has been resolved
-- The user who submitted the request
+- The date 
+- The user can apply to volunteer 
+- The user how applied
+- The list of applicants
+- The list of the events 
 
 Eventually, these pieces of information will become fields in our database schemas.
 
@@ -85,13 +86,20 @@ Eventually, these pieces of information will become fields in our database schem
 
 As you brainstorm, consider what type of information each field will store.
 
-- **String:** Text, such as a title, description, address or image URL.
-- **Number:** A price, quantity, rating or stock count.
-- **Boolean:** Information that has two possible states, such as whether a task is completed (true or false).
-- **Date:** An appointment date, deadline or submission date.
-- **Array:** A list of information, such as tags, ingredients or favorite items.
-- **ObjectId:** An ID that can reference another document, such as the user who created a post.
-- **Embedded schema:** Information stored inside another document, such as comments inside a maintenance request.
+- Name: String
+- Email: String
+- contact: String
+- Password: String
+- Event: String
+- Event status: String
+- Description: String
+- Date: Date
+- Organizer: ObjectId (User)
+- Comments content: String
+- Comment author: String
+- Volunteers contact: Number
+- Volunteers Name: String 
+  
 
 ### What about information with limited choices?
 
@@ -99,9 +107,9 @@ Sometimes we want a field to accept only certain values.
 
 For example, a maintenance request might have a status of:
 
-- Pending
-- In Progress
-- Resolved
+- Upcoming 
+- Ongoing
+- Completed 
 
 Mongoose allows us to limit the accepted values of a String or Number field using something called `enum`.
 
@@ -121,21 +129,21 @@ For example:
 
 Your fields:
 
--
--
--
--
--
+- title — String 
+- description — string
+- date — Date
+- organizer — ObjectId (User) 
+- applicants — Array of ObjectId (User)
+- status — String( Enum: Upcoming, Ongoing, Completed)
+
+
 
 ### Your Second Additional Schema
 
 **What details do you need to store?**
 
--
--
--
--
--
+- comments — Array of embedded Comment objects 
+- author — ObjectId(User) 
 
 ## 4. Think About Your User Schema 
 
@@ -145,13 +153,13 @@ However, you are allowed to add additional fields to this schema to meet the nee
 
 For example:
 
-- A profile picture
+- An event name
 - A display name
-- A short biography
-- A city
-- A favorite category
-- A list of saved items
-- A company name
+- A contact number 
+- An email 
+- A list of applied events 
+- A list of events 
+
 
 Keep the existing username and password fields, but feel free to add more!
 
@@ -165,16 +173,9 @@ Not every user necessarily needs to have the same permissions.
 
 For example:
 
-- **Customer:** Can browse products and submit orders.
-- **Employee:** Can update the status of orders.
-- **Admin:** Can manage products and users.
+- **User:** Can create, browse, apply and comment.
 
-Other applications might have roles such as:
 
-- Student and instructor
-- Organizer and attendee
-- Client and freelancer
-- Resident and maintenance staff
 
 You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
 
@@ -195,27 +196,32 @@ These relationships allowed us to identify which user a particular piece of data
 Your application must also have at least one relationship between an additional schema and the User schema.
 
 **Which of your schemas will be related to the User schema?**
-
+User schema — one to many 
+Event schema — one to many 
+Comment schema — many to many 
 
 **Describe the relationship in a sentence.**
 
-For example: Each maintenance request belongs to the user who submitted it.
+Each event belongs to the user who submitted it.
+Each comment belong to the user who submitted it. 
+Each user can apply to one or more event.
+Each user can comment to one or more event.
 
 
 ## 6. Think About Functionality and Permissions
 
 Your application must have full CRUD functionality for at least one of your additional models:
 
-- **Create:** Add new data.
-- **Read:** View existing data.
-- **Update:** Change existing data.
-- **Delete:** Remove existing data.
+- **Create:** Add new event.
+- **Read:** View existing events.
+- **Update:** Change existing event.
+- **Delete:** Remove existing event.
 
 **Which model will have full CRUD functionality?**
-
+Events
 
 **What actions should require a user to be signed in?**
-
+creating event, applying and commenting. 
 
 
 ## 7. Choose a Visual Theme
@@ -234,13 +240,13 @@ For example:
 - Dark and futuristic
 
 **Which style would suit your application?**
-
+warm and welcoming
 
 **What colors would you like to use?**
-
+green gold and white
 
 **Are there any websites or applications that inspire you?**
-
+no 
 
 You do not need to create a wireframe or choose exact colors yet.
 
@@ -256,7 +262,7 @@ For example, instead of building your own mapping software, your application cou
 
 Some ideas include:
 
-- **Maps:** Display locations or nearby places.
+- **Maps:** Display event locations or nearby places.
 - **Artificial Intelligence:** Add an AI assistant or recommendation feature.
 - **Recipes and Nutrition:** Search recipes or retrieve food information.
 - **Weather:** Display weather forecasts.
@@ -268,10 +274,13 @@ You don't need to know how these services work yet. Keep in mind that some publi
 
 **Are there any additional features or APIs you would be interested in exploring?**
 
--
--
+- **Maps:** Display event locations on a map to help users to find events and get directions.
+- **Image Upload:** Allow event organizors to upload images or posters for their events to make them more attractive and informative.
 
 **How would these features benefit your application's users?**
+
+- Maps API: Helps users easily find event locations, get directions, and plan how to reach the event.
+- Image Upload: Allows organizers to share event posters and images, making events more attractive and helping users better understand what the event is about.
 
 
 ## 9. Start Thinking About User Stories
@@ -292,6 +301,10 @@ Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
 
-1.
-2.
-3.
+
+1. As an event organizer, I want to create and manage events so that I can share volunteering opportunities with the community.
+2. As a user, I want to browse upcoming events so that I can find opportunities to volunteer and contribute to my community.
+3. As a volunteer, I want to apply for an event so that I can participate and help the community.
+4. As a user, I want to ask questions about an event so that I can get more information before registering.
+5. As an event organizer, I want to view the list of applicants so that I can manage volunteers for my event.
+
